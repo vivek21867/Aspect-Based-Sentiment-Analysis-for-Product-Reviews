@@ -1,0 +1,24 @@
+{
+  "experimentalServices": [
+    {
+      "name": "web",
+      "runtime": "nodejs@20.x",
+      "entrypoint": "package.json"
+    },
+    {
+      "name": "api",
+      "runtime": "python@3.11",
+      "entrypoint": "python-backend/app.py",
+      "routePrefix": "/api/python"
+    }
+  ],
+  "env": {
+    "PYTHON_API_URL": {
+      "description": "URL for Python backend API (used in development)",
+      "value": "http://localhost:3001"
+    }
+  },
+  "buildCommand": "pnpm run build",
+  "devCommand": "pnpm run dev",
+  "installCommand": "pnpm install"
+}
